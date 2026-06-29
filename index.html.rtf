@@ -1,0 +1,473 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2639
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fnil\fcharset0 AppleColorEmoji;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww28600\viewh18000\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="es">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>Misi\'f3n Quir\'f3fano - Juego Educativo</title>\
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>\
+    <style>\
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght=400;600;700&display=swap');\
+        body \{\
+            font-family: 'Quicksand', sans-serif;\
+        \}\
+    </style>\
+</head>\
+<body class="bg-teal-50 min-h-screen flex items-center justify-center p-4">\
+\
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-8 border border-teal-100 transition-all duration-300">\
+        \
+        <div id="screen-start" class="text-center space-y-6">\
+            <div class="text-7xl animate-bounce">
+\f1 \uc0\u55357 \u56425 \u8205 \u9877 \u65039 
+\f0 </div>\
+            <h1 class="text-3xl font-bold text-teal-800">Misi\'f3n Quir\'f3fano</h1>\
+            <p class="text-xl text-gray-600 font-medium">\
+                \'a1Hola! Soy la Enfermera Play. \'bfMe ayudas a preparar el pabell\'f3n?\
+            </p>\
+            \
+            <div class="max-w-xs mx-auto space-y-4 pt-4">\
+                <div class="text-left">\
+                    <label for="player-name" class="block text-sm font-semibold text-teal-700 mb-1">Nombre del Instrumentista / Cirujano:</label>\
+                    <input type="text" id="player-name" placeholder="Escribe tu nombre aqu\'ed..." \
+                        class="w-full px-4 py-3 rounded-xl border-2 border-teal-200 focus:border-teal-500 focus:outline-none transition font-medium text-gray-700">\
+                </div>\
+                <button id="btn-start" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-6 rounded-xl shadow-md transform hover:-translate-y-0.5 transition active:translate-y-0 cursor-pointer">\
+                    Entrar a Pabell\'f3n 
+\f1 \uc0\u55357 \u57002 
+\f0 \
+                </button>\
+            </div>\
+        </div>\
+\
+        <div id="screen-game" class="hidden space-y-6">\
+            <div class="flex justify-between items-center bg-teal-50 p-4 rounded-xl border border-teal-100">\
+                <div>\
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Progreso</span>\
+                    <div class="text-lg font-bold text-teal-800" id="game-progress">Pregunta 1 de 10</div>\
+                </div>\
+                <div class="text-center">\
+                    <div id="player-emoji" class="text-4xl transition-all duration-300">
+\f1 \uc0\u55357 \u56887 
+\f0 </div>\
+                    <div id="player-status-text" class="text-xs font-bold text-teal-700 mt-1">\'a1Todo en orden!</div>\
+                </div>\
+                <div class="text-right">\
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Puntuaci\'f3n</span>\
+                    <div class="text-xl font-black text-teal-700" id="game-score">100 pts</div>\
+                </div>\
+            </div>\
+\
+            <div class="w-full bg-gray-200 rounded-full h-2.5">\
+                <div id="progress-bar" class="bg-teal-500 h-2.5 rounded-full transition-all duration-300" style="width: 10%"></div>\
+            </div>\
+\
+            <div class="space-y-4">\
+                <h2 id="question-text" class="text-xl font-bold text-gray-800 bg-white p-2">\
+                    Cargando pregunta...\
+                </h2>\
+                \
+                <div id="options-container" class="grid grid-cols-1 gap-3">\
+                    </div>\
+            </div>\
+            \
+            <div id="feedback-box" class="hidden p-4 rounded-xl text-center font-bold transition-all duration-300"></div>\
+        </div>\
+\
+        <div id="screen-result" class="hidden text-center space-y-6">\
+            <div id="final-emoji" class="text-7xl">
+\f1 \uc0\u55356 \u57225 
+\f0 </div>\
+            <h1 class="text-3xl font-bold text-teal-800" id="final-title">\'a1Cirug\'eda Segura Exitosa!</h1>\
+            <p id="final-message" class="text-lg text-gray-600 font-medium max-w-md mx-auto">\
+                Tu puntaje final es de X puntos.\
+            </p>\
+\
+            <div class="bg-teal-50 p-5 rounded-xl border border-teal-100 max-w-md mx-auto text-left">\
+                <h3 class="text-md font-bold text-teal-800 mb-3 flex items-center gap-2">\
+                    
+\f1 \uc0\u55356 \u57286 
+\f0  Ranking de Pabell\'f3n (Top 5)\
+                </h3>\
+                <div class="overflow-hidden rounded-lg border border-teal-200">\
+                    <table class="w-full text-sm text-left text-gray-500 bg-white">\
+                        <thead class="text-xs text-teal-700 uppercase bg-teal-100">\
+                            <tr>\
+                                <th scope="col" class="px-4 py-2">Posici\'f3n</th>\
+                                <th scope="col" class="px-4 py-2">Profesional</th>\
+                                <th scope="col" class="px-4 py-2 text-right">Puntaje</th>\
+                            </tr>\
+                        </thead>\
+                        <tbody id="ranking-tbody">\
+                            </tbody>\
+                    </table>\
+                </div>\
+            </div>\
+\
+            <div class="flex flex-col sm:flex-row justify-center gap-4 pt-4 max-w-md mx-auto">\
+                <button id="btn-restart" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-6 rounded-xl shadow-md transition cursor-pointer">\
+                    Volver a operar 
+\f1 \uc0\u55357 \u56580 
+\f0 \
+                </button>\
+                <button id="btn-exit" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-xl shadow-md transition cursor-pointer">\
+                    Salir 
+\f1 \uc0\u55357 \u57002 
+\f0 \
+                </button>\
+            </div>\
+        </div>\
+\
+    </div>\
+\
+    <script>\
+        // Banco de 10 preguntas sobre seguridad en quir\'f3fano\
+        const questions = [\
+            \{\
+                question: "\'bfEn qu\'e9 momento exacto se debe realizar el 'Time-Out' o Pausa de Seguridad en el quir\'f3fano?",\
+                options: [\
+                    "Inmediatamente antes de realizar la incisi\'f3n cut\'e1nea.",\
+                    "Al ingresar el paciente a la sala de recepci\'f3n.",\
+                    "Justo despu\'e9s de que el paciente despierta de la anestesia.",\
+                    "Al finalizar el conteo de gasas e instrumentos."\
+                ],\
+                correct: 0\
+            \},\
+            \{\
+                question: "Durante el lavado de manos quir\'fargico, \'bfcu\'e1l es el nivel correcto de extensi\'f3n del lavado en los brazos?",\
+                options: [\
+                    "Solo hasta las mu\'f1ecas.",\
+                    "Hasta la mitad del antebrazo.",\
+                    "Hasta el codo, sin incluirlo.",\
+                    "Hasta 5 cent\'edmetros por encima del codo."\
+                ],\
+                correct: 3\
+            \},\
+            \{\
+                question: "Si durante la cirug\'eda se sospecha que el conteo de gasas es incorrecto, \'bfcu\'e1l es la primera acci\'f3n a tomar?",\
+                options: [\
+                    "Cerrar la herida y tomar una radiograf\'eda en recuperaci\'f3n.",\
+                    "Informar de inmediato al cirujano y repetir el conteo minuciosamente.",\
+                    "Asumir que la gasa se tir\'f3 a la basura y continuar.",\
+                    "Ignorarlo si el sangrado del paciente est\'e1 controlado."\
+                ],\
+                correct: 1\
+            \},\
+            \{\
+                question: "\'bfCu\'e1l de los siguientes elementos NO forma parte de la verificaci\'f3n de la 'Lista de Chequeo de Cirug\'eda Segura' antes de la inducci\'f3n de la anestesia?",\
+                options: [\
+                    "Confirmaci\'f3n de la identidad del paciente y sitio quir\'fargico.",\
+                    "Verificaci\'f3n de la m\'e1quina de anestesia y medicamentos.",\
+                    "Conteo final de compresas e instrumental.",\
+                    "Evaluaci\'f3n de la v\'eda a\'e9rea y riesgo de aspiraci\'f3n."\
+                ],\
+                correct: 2\
+            \},\
+            \{\
+                question: "Al colocarse la bata quir\'fargica est\'e9ril, \'bfcu\'e1l se considera la zona que permanece estrictamente est\'e9ril?",\
+                options: [\
+                    "Toda la bata, desde los hombros hasta los pies incluyendo la espalda.",\
+                    "Desde el nivel axilar hasta la cintura por el frente, y las mangas hasta 5 cm arriba del codo.",\
+                    "Solo las mangas y los bolsillos laterales.",\
+                    "La zona de la espalda y el cuello."\
+                ],\
+                correct: 1\
+            \},\
+            \{\
+                question: "\'bfC\'f3mo debe realizarse el desplazamiento del personal instrumentista dentro del \'e1rea est\'e9ril al cruzarse con otro miembro del equipo?",\
+                options: [\
+                    "Espalda con espalda o frente con frente para mantener la esterilidad.",\
+                    "De lado, rozando los brazos quir\'fargicos.",\
+                    "Agach\'e1ndose para evitar la zona de la mesa quir\'fargica.",\
+                    "No importa la direcci\'f3n, siempre que lleven batas limpias."\
+                ],\
+                correct: 0\
+            \},\
+            \{\
+                question: "\'bfCu\'e1l es el tiempo \'f3ptimo recomendado para la administraci\'f3n de la profilaxis antibi\'f3tica preoperatoria?",\
+                options: [\
+                    "24 horas antes de la hospitalizaci\'f3n del paciente.",\
+                    "Dentro de los 60 minutos previos a la incisi\'f3n quir\'fargica.",\
+                    "Exactamente en el momento en que se sutura la piel.",\
+                    "Al t\'e9rmino de la cirug\'eda en la sala de recuperaci\'f3n."\
+                ],\
+                correct: 1\
+            \},\
+            \{\
+                question: "En la preparaci\'f3n de la piel del paciente, \'bfcu\'e1l es la direcci\'f3n correcta para aplicar el antis\'e9ptico en el sitio quir\'fargico?",\
+                options: [\
+                    "Desde la periferia hacia el centro en c\'edrculos conc\'e9ntricos.",\
+                    "De abajo hacia arriba sin importar el centro.",\
+                    "Desde el centro del sitio de incisi\'f3n proyect\'e1ndose hacia la periferia.",\
+                    "En zigzag cubriendo todo el miembro al azar."\
+                ],\
+                correct: 2\
+            \},\
+            \{\
+                question: "\'bfQu\'e9 indicador nos asegura de forma inmediata que un paquete de instrumental quir\'fargico pas\'f3 por un proceso de esterilizaci\'f3n efectivo?",\
+                options: [\
+                    "El viraje correcto del color del indicador qu\'edmico en la cinta de empaque.",\
+                    "Que el paquete est\'e9 completamente fr\'edo y seco al tacto.",\
+                    "La fecha de vencimiento anotada en la etiqueta exterior.",\
+                    "El tama\'f1o del bulto quir\'fargico."\
+                ],\
+                correct: 0\
+            \},\
+            \{\
+                question: "Al finalizar el procedimiento quir\'fargico, antes de que el paciente salga de sala, \'bfqu\'e9 confirmaci\'f3n verbal clave debe realizar el equipo?",\
+                options: [\
+                    "La hora exacta en que el cirujano debe ir al siguiente pabell\'f3n.",\
+                    "El nombre del procedimiento, el conteo textil/instrumental completo y el etiquetado de muestras biol\'f3gicas.",\
+                    "La marca de los insumos y suturas que se desperdiciaron.",\
+                    "El plan de alimentaci\'f3n que tendr\'e1 el paciente en su hogar."\
+                ],\
+                correct: 1\
+            \}\
+        ];\
+\
+        // Estado de la aplicaci\'f3n\
+        let currentPlayerName = "";\
+        let currentQuestionIndex = 0;\
+        let score = 100;\
+        let canAnswer = true;\
+\
+        // Elementos del DOM\
+        const screenStart = document.getElementById('screen-start');\
+        const screenGame = document.getElementById('screen-game');\
+        const screenResult = document.getElementById('screen-result');\
+\
+        const inputName = document.getElementById('player-name');\
+        const btnStart = document.getElementById('btn-start');\
+        \
+        const gameProgress = document.getElementById('game-progress');\
+        const progressBar = document.getElementById('progress-bar');\
+        const playerEmoji = document.getElementById('player-emoji');\
+        const playerStatusText = document.getElementById('player-status-text');\
+        const gameScore = document.getElementById('game-score');\
+        const questionText = document.getElementById('question-text');\
+        const optionsContainer = document.getElementById('options-container');\
+        const feedbackBox = document.getElementById('feedback-box');\
+\
+        const finalEmoji = document.getElementById('final-emoji');\
+        const finalTitle = document.getElementById('final-title');\
+        const finalMessage = document.getElementById('final-message');\
+        const rankingTbody = document.getElementById('ranking-tbody');\
+        const btnRestart = document.getElementById('btn-restart');\
+        const btnExit = document.getElementById('btn-exit');\
+\
+        // Inicializaci\'f3n de Eventos\
+        btnStart.addEventListener('click', startGame);\
+        btnRestart.addEventListener('click', restartGame);\
+        btnExit.addEventListener('click', exitGame);\
+        inputName.addEventListener('keypress', (e) => \{ if(e.key === 'Enter') startGame(); \});\
+\
+        // Funciones de Control\
+        function startGame() \{\
+            const name = inputName.value.trim();\
+            if (!name) \{\
+                alert("Por favor, introduce tu nombre para registrarte en el equipo de pabell\'f3n.");\
+                return;\
+            \}\
+            currentPlayerName = name;\
+            currentQuestionIndex = 0;\
+            score = 100;\
+            canAnswer = true;\
+            \
+            screenStart.classList.add('hidden');\
+            screenGame.classList.remove('hidden');\
+            screenResult.classList.add('hidden');\
+            \
+            updateStatusUI();\
+            showQuestion();\
+        \}\
+\
+        function showQuestion() \{\
+            canAnswer = true;\
+            feedbackBox.classList.add('hidden');\
+            feedbackBox.className = "p-4 rounded-xl text-center font-bold transition-all duration-300 hidden";\
+            \
+            const q = questions[currentQuestionIndex];\
+            gameProgress.innerText = `Pregunta $\{currentQuestionIndex + 1\} de $\{questions.length\}`;\
+            progressBar.style.width = `$\{((currentQuestionIndex + 1) / questions.length) * 100\}%`;\
+            questionText.innerText = q.question;\
+            \
+            optionsContainer.innerHTML = '';\
+            q.options.forEach((option, index) => \{\
+                const button = document.createElement('button');\
+                button.className = "w-full text-left bg-gray-50 hover:bg-blue-50 border-2 border-gray-200 hover:border-blue-400 p-4 rounded-xl transition font-medium text-gray-700 flex items-start gap-3 shadow-sm cursor-pointer";\
+                button.innerHTML = `<span class="bg-blue-100 text-blue-700 font-bold px-2 py-0.5 rounded text-sm">$\{String.fromCharCode(65 + index)\}</span> <span class="flex-1">$\{option\}</span>`;\
+                button.addEventListener('click', () => checkAnswer(index));\
+                optionsContainer.appendChild(button);\
+            \});\
+        \}\
+\
+        function checkAnswer(selectedIndex) \{\
+            if (!canAnswer) return;\
+            canAnswer = false;\
+\
+            const q = questions[currentQuestionIndex];\
+            const isCorrect = selectedIndex === q.correct;\
+            \
+            // Deshabilitar opciones y pintar estados\
+            const buttons = optionsContainer.querySelectorAll('button');\
+            buttons.forEach((btn, idx) => \{\
+                btn.disabled = true;\
+                if (idx === q.correct) \{\
+                    btn.className = "w-full text-left bg-emerald-50 border-2 border-emerald-500 p-4 rounded-xl font-medium text-emerald-900 flex items-start gap-3 shadow-sm";\
+                    btn.querySelector('span').className = "bg-emerald-500 text-white font-bold px-2 py-0.5 rounded text-sm";\
+                \} else if (idx === selectedIndex) \{\
+                    btn.className = "w-full text-left bg-rose-50 border-2 border-rose-400 p-4 rounded-xl font-medium text-rose-900 flex items-start gap-3 shadow-sm";\
+                    btn.querySelector('span').className = "bg-rose-500 text-white font-bold px-2 py-0.5 rounded text-sm";\
+                \} else \{\
+                    btn.className = "w-full text-left bg-gray-100 opacity-60 border-2 border-gray-200 p-4 rounded-xl font-medium text-gray-400 flex items-start gap-3 cursor-not-allowed";\
+                \}\
+            \});\
+\
+            if (isCorrect) \{\
+                score += 10;\
+                feedbackBox.innerText = "\'a1Correcto! Cumples con la norma de seguridad quir\'fargica. (+10 pts)";\
+                feedbackBox.classList.add('bg-emerald-100', 'text-emerald-800');\
+            \} else \{\
+                score -= 10;\
+                feedbackBox.innerText = `Incorrecto. La respuesta correcta era: "$\{q.options[q.correct]\}". (-10 pts)`;\
+                feedbackBox.classList.add('bg-rose-100', 'text-rose-800');\
+            \}\
+            feedbackBox.classList.remove('hidden');\
+            \
+            updateStatusUI();\
+\
+            // Tiempo de espera para pasar a la siguiente pregunta\
+            setTimeout(() => \{\
+                currentQuestionIndex++;\
+                if (currentQuestionIndex < questions.length) \{\
+                    showQuestion();\
+                \} else \{\
+                    endGame();\
+                \}\
+            \}, 3500);\
+        \}\
+\
+        function updateStatusUI() \{\
+            gameScore.innerText = `$\{score\} pts`;\
+            \
+            // Actualizaci\'f3n din\'e1mica del emoji seg\'fan puntaje\
+            if (score >= 120) \{\
+                playerEmoji.innerText = "
+\f1 \uc0\u55357 \u56846 
+\f0 ";\
+                playerStatusText.innerText = "\'a1Excelente instrumentista!";\
+                playerStatusText.className = "text-xs font-bold text-emerald-600 mt-1";\
+            \} else if (score >= 90) \{\
+                playerEmoji.innerText = "
+\f1 \uc0\u55357 \u56887 
+\f0 ";\
+                playerStatusText.innerText = "Pabell\'f3n Seguro";\
+                playerStatusText.className = "text-xs font-bold text-teal-600 mt-1";\
+            \} else if (score >= 70) \{\
+                playerEmoji.innerText = "
+\f1 \uc0\u55357 \u56880 
+\f0 ";\
+                playerStatusText.innerText = "Atenci\'f3n a los protocolos";\
+                playerStatusText.className = "text-xs font-bold text-amber-600 mt-1";\
+            \} else \{\
+                playerEmoji.innerText = "
+\f1 \uc0\u55357 \u57000 
+\f0 ";\
+                playerStatusText.innerText = "\'a1Alerta de Bioseguridad!";\
+                playerStatusText.className = "text-xs font-bold text-rose-600 mt-1";\
+            \}\
+        \}\
+\
+        function endGame() \{\
+            screenGame.classList.add('hidden');\
+            screenResult.classList.remove('hidden');\
+\
+            // Guardar puntaje en LocalStorage\
+            saveScore(currentPlayerName, score);\
+            \
+            // Evaluar desempe\'f1o (Llegar a 80 indica bien hecho, menor es regular)\
+            if (score >= 80) \{\
+                finalEmoji.innerText = "
+\f1 \uc0\u55356 \u57286 
+\f0 ";\
+                finalTitle.innerText = "\'a1Cirug\'eda Segura Exitosa!";\
+                finalTitle.className = "text-xl sm:text-3xl font-bold text-emerald-700 text-center block";\
+                finalMessage.innerHTML = `\'a1Bien hecho, <strong>$\{currentPlayerName\}</strong>! Has demostrado un conocimiento s\'f3lido y seguro de los protocolos dentro del quir\'f3fano. Puntuaci\'f3n final: <span class="text-xl font-bold text-emerald-600">$\{score\} puntos</span>.`;\
+            \} else \{\
+                finalEmoji.innerText = "
+\f1 \uc0\u9888 \u65039 
+\f0 ";\
+                finalTitle.innerText = "Desempe\'f1o Regular / Por Mejorar";\
+                finalTitle.className = "text-xl sm:text-3xl font-bold text-amber-700 text-center block";\
+                finalMessage.innerHTML = `Estimado(a) <strong>$\{currentPlayerName\}</strong>, tu puntuaci\'f3n final fue de <span class="text-xl font-bold text-amber-600">$\{score\} puntos</span>. Es recomendable repasar los protocolos de bioseguridad y listas de chequeo antes de entrar a pabell\'f3n.`;\
+            \}\
+\
+            // Renderizar ranking actualizado\
+            renderRanking();\
+        \}\
+\
+        function saveScore(name, finalScore) \{\
+            let ranking = JSON.parse(localStorage.getItem('mision_quirofano_ranking')) || [];\
+            ranking.push(\{ name: name, score: finalScore, date: new Date().toLocaleDateString() \});\
+            ranking.sort((a, b) => b.score - a.score);\
+            ranking = ranking.slice(0, 5); // Guardar los mejores 5\
+            localStorage.setItem('mision_quirofano_ranking', JSON.stringify(ranking));\
+        \}\
+\
+        function renderRanking() \{\
+            const ranking = JSON.parse(localStorage.getItem('mision_quirofano_ranking')) || [];\
+            rankingTbody.innerHTML = '';\
+            \
+            if (ranking.length === 0) \{\
+                rankingTbody.innerHTML = `<tr><td colspan="3" class="px-4 py-3 text-center text-gray-400 italic">No hay registros a\'fan.</td></tr>`;\
+                return;\
+            \}\
+\
+            ranking.forEach((entry, index) => \{\
+                const tr = document.createElement('tr');\
+                tr.className = "border-b border-gray-100 hover:bg-gray-50 transition";\
+                \
+                if (entry.name === currentPlayerName && entry.score === score) \{\
+                    tr.className += " bg-yellow-50 font-semibold";\
+                \}\
+\
+                let medal = index + 1;\
+                if (index === 0) medal = "
+\f1 \uc0\u55358 \u56647 
+\f0 ";\
+                if (index === 1) medal = "
+\f1 \uc0\u55358 \u56648 
+\f0 ";\
+                if (index === 2) medal = "
+\f1 \uc0\u55358 \u56649 
+\f0 ";\
+\
+                tr.innerHTML = `\
+                    <td class="px-4 py-2 font-bold text-gray-700">$\{medal\}</td>\
+                    <td class="px-4 py-2 text-gray-800">$\{entry.name\}</td>\
+                    <td class="px-4 py-2 text-right font-black text-teal-600">$\{entry.score\} pts</td>\
+                `;\
+                rankingTbody.appendChild(tr);\
+            \});\
+        \}\
+\
+        function restartGame() \{\
+            inputName.value = currentPlayerName; \
+            screenResult.classList.add('hidden');\
+            screenStart.classList.remove('hidden');\
+        \}\
+\
+        function exitGame() \{\
+            inputName.value = '';\
+            screenResult.classList.add('hidden');\
+            screenStart.classList.remove('hidden');\
+        \}\
+    </script>\
+</body>\
+</html>}
